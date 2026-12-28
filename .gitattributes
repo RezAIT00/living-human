@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.bin binary
+*.pack binary
+*.webp binary
+*.jpg binary
+*.glb binary
+*.mbin binary
+*.wasm binary
+public/assets/** -text

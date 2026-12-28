@@ -1,0 +1,22 @@
+// Lipid bilayers in nanometres: every lipid is an instance (one per 0.65 nm2 and leaflet), laid over a plane or a surface of revolution.
+import * as THREE from 'three/webgpu';
+import { positionGeometry, step, mix, vec3 } from 'three/tsl';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import type { Kit, V3 } from './stage';
+import { tubes, jitter } from './props';
+import type { N } from './look';
+import { rand } from '../levels/molecules';
+let geo: THREE.BufferGeometry | null = null;
+/** head at the origin pointing +Y, tails reach down 1.75 nm */
+export function lipid() { if (geo) return geo; const h = new THREE.SphereGeometry(0.43, 8, 6); h.scale(1, 0.85, 1); const strip = (g: THREE.BufferGeometry) => { for (const k of Object.keys(g.attributes)) if (k !== 'position' && k !== 'normal') g.deleteAttribute(k); return g; }; const t = strip(tubes([{ p: [[0.16, -0.2, 0], [0.24, -0.7, 0.08], [0.16, -1.25, -0.05], [0.24, -1.8, 0.04]] as V3[], r: 0.17 }, { p: [[-0.14, -0.2, 0.02], [-0.24, -0.75, -0.1], [-0.12, -1.3, 0.05], [-0.22, -1.75, 0]] as V3[], r: 0.17 }], 5)); geo = mergeGeometries([strip(h), t])!; return geo; }
+export interface Site { p: THREE.Vector3; n: THREE.Vector3 }
+export function leaflets(k: Kit, sites: Site[], o: { heads?: [number, number]; tail?: number; seed?: number; move?: number } = {}) {
+  const R = rand(o.seed ?? 7), up = new THREE.Vector3(0, 1, 0), q = new THREE.Quaternion(), s = new THREE.Quaternion(); const c = (h: number) => { const x = new THREE.Color(h); return vec3(x.r, x.g, x.b); };
+  return [1, -1].map((side, j) => { const col: N = mix(c(o.tail ?? 0xd9c39a), c((o.heads ?? [0xc08a6c, 0xb07e74])[j]), step(-0.42, (positionGeometry as N).y)); return k.swarm(lipid(), sites.length, (i, d) => { const { p, n } = sites[i]; d.position.copy(p).addScaledVector(n, side * (1.95 + (R() - 0.5) * 0.35)); d.position.x += (R() - 0.5) * 0.3; d.position.z += (R() - 0.5) * 0.3; const m = n.clone().multiplyScalar(side); m.x += (R() - 0.5) * 0.22; m.y += (R() - 0.5) * 0.22; m.z += (R() - 0.5) * 0.22; q.setFromUnitVectors(up, m.normalize()); s.setFromAxisAngle(up, R() * 6.28); d.quaternion.copy(q).multiply(s); }, { part: { c: 0xffffff, r: 0.36, t: 0.6, d: 0.1, s: 0xd8906a }, color: col, still: true, position: jitter(o.move ?? 0.12, 2.6) }); });
+}
+/** Large membranes: whole lipids where the cut edge shows them, bare head groups everywhere else. */
+export function leafletsLod(k: Kit, sites: Site[], close: (p: THREE.Vector3) => boolean, o: Parameters<typeof leaflets>[2] = {}) { const near = sites.filter((s) => close(s.p)), far = sites.filter((s) => !close(s.p)); leaflets(k, near, o); k.swarm(new THREE.OctahedronGeometry(0.54, 1), far.length * 2, (i, d) => { const s = far[i >> 1]; d.position.copy(s.p).addScaledVector(s.n, i & 1 ? -2 : 2); }, { part: { c: (o?.heads ?? [0xc08a6c])[0], r: 0.36, t: 0.6, d: 0.1, s: 0xd8906a }, still: true, position: jitter(o?.move ?? 0.12, 2.6) }); }
+/** Flat patch in the XZ plane (normal +Y), hexagonal with a little disorder. */
+export function patch(w: number, d: number, keep: (x: number, z: number) => boolean, y: (x: number, z: number) => number = () => 0, a = 0.87): Site[] { const o: Site[] = [], R = rand(3); for (let j = 0, z = -d / 2; z < d / 2; z += a * 0.866, j++) for (let x = -w / 2 + (j & 1) * a * 0.5; x < w / 2; x += a) { const px = x + (R() - 0.5) * 0.2, pz = z + (R() - 0.5) * 0.2; if (!keep(px, pz)) continue; const h = y(px, pz), e = 0.4; o.push({ p: new THREE.Vector3(px, h, pz), n: new THREE.Vector3(h - y(px + e, pz), e, h - y(px, pz + e)).normalize() }); } return o; }
+/** Surface of revolution round Y: profile = points [r, y] in order; normal points to the left of the direction of travel. */
+export function revolve(profile: [number, number][], keep: (p: THREE.Vector3) => boolean, a = 0.87): Site[] { const o: Site[] = []; const c = new THREE.CatmullRomCurve3(profile.map(([r, y]) => new THREE.Vector3(r, y, 0)), false, 'centripetal'), L = c.getLength(), n = Math.floor(L / (a * 0.866)), P = c.getSpacedPoints(n); for (let i = 0; i <= n; i++) { const p = P[i], t = P[Math.min(n, i + 1)].clone().sub(P[Math.max(0, i - 1)]).normalize(); const m = Math.max(1, Math.round((2 * Math.PI * Math.max(0.05, p.x)) / a)); for (let k = 0; k < m; k++) { const g = ((k + (i & 1) * 0.5) / m) * Math.PI * 2, C = Math.cos(g), S = Math.sin(g); const v = new THREE.Vector3(p.x * C, p.y, p.x * S); if (keep(v)) o.push({ p: v, n: new THREE.Vector3(-t.y * C, t.x, -t.y * S) }); } } return o; }

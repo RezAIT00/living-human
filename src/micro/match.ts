@@ -1,0 +1,25 @@
+/** How the outer surface of each first block has to be tinted so that it takes over from the body in the body's own colour:
+ *  picture heights over which the tint fades, and the tint. Measured by assets/work/opus-micro/match.mjs from pictures just before and just after the change. */
+export const BODY: Record<string, [number, number, [number, number, number]]> = {
+  'adrenal.block': [0.0066, 0.00238, [0.283, 0.22, 0.155]],
+  'capillary.block': [0.0042, 0.00151, [0.236, 0.132, 0.11]],
+  'cardiac.block': [0.009, 0.00324, [0.29, 0.317, 0.233]],
+  'cartilage.block': [0.013, 0.00468, [0.085, 0.075, 0.065]],
+  'bone.block': [0.0065, 0.00234, [0.662, 0.69, 0.682]],
+  'muscle.block': [0.006, 0.00216, [0.134, 0.103, 0.09]],
+  'lung.block': [0.0065, 0.00234, [0.35, 0.31, 0.266]],
+  'cortex.block': [0.016, 0.00576, [0.091, 0.092, 0.101]],
+  'islet.block': [0.0055, 0.00198, [0.226, 0.196, 0.119]],
+  'liver.block': [0.0065, 0.00234, [0.25, 0.164, 0.138]],
+  'lymph.block': [0.0045, 0.00162, [0.377, 0.341, 0.27]],
+  'marrow.block': [0.01, 0.0036, [0.332, 0.321, 0.287]],
+  'nephron.block': [0.0065, 0.00234, [0.123, 0.121, 0.138]],
+  'nerve.block': [0.0042, 0.00151, [0.427, 0.476, 0.371]],
+  'pituitary.block': [0.0066, 0.00238, [0.09, 0.09, 0.09]],
+  'trachea.block': [0.0075, 0.0027, [0.578, 0.584, 0.532]],
+  'smell.block': [0.0066, 0.00238, [0.28, 0.225, 0.265]],
+  'retina.block': [0.0022, 0.000792, [0.347, 0.424, 0.407]],
+  'thyroid.block': [0.005, 0.0018, [0.215, 0.171, 0.167]],
+  'hair.block': [0.0066, 0.00238, [0.144, 0.108, 0.09]],
+  'villus.block': [0.0065, 0.00234, [0.407, 0.357, 0.325]],
+};

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="preload" href="/src/app/opening.webp" as="image" type="image/webp" fetchpriority="high">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#161b1e">
+  <title>Living Human</title>
+  <link rel="icon" href="data:,">
+  <style>
+    html,body{margin:0;height:100%;background:#15171a;overflow:hidden}
+    #view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+    #opening{position:fixed;inset:0;z-index:50;overflow:hidden;background:#1e1e1e url("/src/app/opening.webp") center/100% 100% no-repeat;color:#e6eceb;font:500 16px "Segoe UI",sans-serif}
+    #opening-still{position:absolute;height:100%;width:auto;top:0;left:50%;transform:translateX(-50%)}
+    #opening div{position:absolute;top:clamp(12px,2vh,22px);left:clamp(12px,2vh,22px);width:min(246px,36vw);padding:15px 16px;background:#161b1e;border:1px solid #363e42;border-radius:9px}
+    #opening small{display:block;font-size:13px;color:#aeb9bd;margin-top:5px}
+    #opening progress{display:block;margin-top:14px;width:100%;height:3px;border:none;appearance:none;accent-color:#9ce0c7;background:#363e42}
+    #opening progress[hidden]{display:none}
+    #opening progress::-webkit-progress-bar{background:#363e42}
+    #opening progress::-webkit-progress-value{background:#9ce0c7}
+    @media(max-width:650px){#opening div{top:8px;left:8px;width:calc(50% - 8vh);min-width:115px;padding:9px;box-sizing:border-box;font-size:13px}#opening small{font-size:11px}}
+  </style>
+</head>
+<body>
+  <canvas id="view" aria-label="Interactive anatomical model. Drag to orbit, shift-drag to pan, scroll to zoom."></canvas>
+  <div id="ui"></div>
+  <div id="opening" role="status" aria-live="polite">
+    <img id="opening-still" src="/src/app/opening.webp" alt="" fetchpriority="high" elementtiming="opening-still">
+    <div><strong>Preparing the body</strong><small>Loading the 3D view</small>
+      <progress value="0" max="6" aria-label="Preparing the body"></progress>
+    </div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

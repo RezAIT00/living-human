@@ -1,0 +1,7 @@
+// Colours and stains of the parts that all plate scenes share (src/micro/bake/platekit.ts): ids 0-13 are common, a scene adds its own from 20.
+import { mix, vec3, smoothstep } from 'three/tsl';
+import type { N, Part } from './look';
+const COMMON: Record<number, Part> = { 0: { c: 0x6c4a86, r: 0.42, t: 0.5, d: 0.45, v: 0.35 }, 1: { c: 0x3f2b66, r: 0.4, t: 0.5, d: 0.3 }, 2: { c: 0xf2e0cc, r: 0.34, t: 0.75, d: 0.25 }, 3: { c: 0xb8583a, r: 0.36, t: 0.6, d: 0.25 }, 4: { c: 0xd09a88, r: 0.4, t: 0.72, d: 0.5, v: 0.3 }, 5: { c: 0xe0b6a0, r: 0.36, t: 0.74, d: 0.5, v: 0.3 }, 6: { c: 0xdc9a86, r: 0.34, t: 0.75, d: 0.35, v: 0.25 }, 7: { c: 0x9c2a1e, r: 0.4, t: 0.62, d: 0.35, g: 0.4 }, 8: { c: 0xe6d2bc, r: 0.38, t: 0.72, d: 0.5, v: 0.25 }, 9: { c: 0x9a5f50, r: 0.5, t: 0.4, d: 0.5 }, 10: { c: 0x4a3478, r: 0.4, t: 0.5, d: 0.25 }, 11: { c: 0xf0e2c0, r: 0.32, t: 0.75, d: 0.15 }, 12: { c: 0xf0d2ba, r: 0.36, t: 0.75, d: 0.25 }, 13: { c: 0xf0e2d2, r: 0.32, t: 0.8, d: 0.25 } };
+export const paint = (own: Record<number, Part>): Record<number, Part> => ({ ...COMMON, ...own });
+/** Nuclei from loose to dense, and a little life in everything else: `soft` lists the parts that vary. */
+export const plateTint = (soft: number[]) => (m: N, is: (...ids: number[]) => N): N => mix(vec3(1), mix(vec3(1.45, 1.3, 1.2), vec3(0.72, 0.62, 0.8), smoothstep(0.2, 0.95, m.y)), is(0)).mul(mix(vec3(1), mix(vec3(0.84, 0.8, 0.78), vec3(1.1, 1.07, 1.04), m.y), is(4, 5, 6, 8, ...soft)));

@@ -1,0 +1,19 @@
+// Testis: coiled tubes under a fibrous coat, and the wall of one tube where sperm are made.
+import { mix, vec3, smoothstep } from 'three/tsl';
+import type { Site } from '../sites';
+import type { Kit, LevelDef, V3 } from '../engine/stage';
+import type { N, Part } from '../engine/look';
+import { surround } from '../engine/props';
+/** Ids match src/micro/bake/scenes/testis.ts. */
+const P: Record<number, Part> = { 0: { c: 0xd69f88, r: 0.36, t: 0.78, d: 0.4, v: 0.25 }, 1: { c: 0xb06e7e, r: 0.38, t: 0.7, d: 0.4, v: 0.25 }, 2: { c: 0xcb8f86, r: 0.36, t: 0.76, d: 0.4, v: 0.25 }, 3: { c: 0xe6bf9e, r: 0.34, t: 0.8, d: 0.35, v: 0.22 }, 4: { c: 0x74509a, r: 0.42, t: 0.55, d: 0.4, v: 0.3 }, 5: { c: 0x43306e, r: 0.4, t: 0.5, d: 0.3 }, 6: { c: 0x4a3478, r: 0.4, t: 0.5, d: 0.25 }, 7: { c: 0xb25a78, r: 0.32, t: 0.7, d: 0.2 }, 8: { c: 0x46306c, r: 0.3, t: 0.45, d: 0.2, g: 0.8 }, 9: { c: 0xe9d3bc, r: 0.3, t: 0.8, d: 0.2 }, 10: { c: 0xf0e2d2, r: 0.32, t: 0.8, d: 0.25 }, 11: { c: 0xb9655a, r: 0.36, t: 0.7, d: 0.4, v: 0.25 }, 12: { c: 0xd9803f, r: 0.36, t: 0.72, d: 0.42, v: 0.28 }, 13: { c: 0xcf9c88, r: 0.4, t: 0.75, d: 0.5, v: 0.3 }, 14: { c: 0xdc9a86, r: 0.34, t: 0.75, d: 0.35, v: 0.25 }, 15: { c: 0x9c2a1e, r: 0.4, t: 0.62, d: 0.35, g: 0.4 }, 16: { c: 0xe6cdb6, r: 0.36, t: 0.72, d: 0.5, v: 0.25 }, 17: { c: 0xf2e0cc, r: 0.34, t: 0.75, d: 0.25 }, 18: { c: 0xb8583a, r: 0.36, t: 0.6, d: 0.25 }, 19: { c: 0xf2c84e, r: 0.18, t: 0.9, d: 0.15, g: 1 }, 20: { c: 0x8f5648, r: 0.5, t: 0.5, d: 0.5 }, 21: { c: 0xf0d2ba, r: 0.36, t: 0.75, d: 0.25 }, 22: { c: 0xd9b08a, r: 0.36, t: 0.75, d: 0.3 } };
+const tint = (m: N, is: any): N => mix(vec3(1), mix(vec3(1.4, 1.28, 1.2), vec3(0.7, 0.6, 0.78), smoothstep(0.2, 0.95, m.y)), is(4)).mul(mix(vec3(1), mix(vec3(0.84, 0.8, 0.78), vec3(1.1, 1.07, 1.04), m.y), is(0, 1, 2, 3, 11, 12, 13, 14, 16)));
+/** Middle of the close-up, as in the bake. */
+const CU: V3 = [-86.92, -730.45, 0];
+const levels: LevelDef[] = [
+  { id: 'testis.block', unitM: 1e-6, hide: [4.5e-6, 2.7e-6], async build(k: Kit) { await k.mesh('testis', 'block', P, { tintV: tint } as any); surround(k, { sides: 130, size: 14000, hole: { x: 701, back: 11, bottom: 1151 }, color: 0xe6d6c6, part: { r: 0.18, t: 0.75, d: 0.5, g: 1.2 }, amp: 18, grain: 520, open: [3.6e-3, 2.1e-3], close: [2.6e-4, 1.3e-4], layers: [[-78, 0xeadccb, 0], [-9000, 0xdcae9a, 60]] }); } },
+  { id: 'testis.wall', parent: 'testis.block', unitM: 1e-6, show: [1.8e-4, 1.1e-4], box: { c: [CU[0], CU[1], -3], h: [60, 44, 12], soft: 2.5 }, async build(k) { await k.mesh('testis', 'wall', P, { tintV: tint } as any); } },
+];
+export const testis: Site = { id: 'seminiferous_tubule', title: 'Seminiferous tubule', blurb: 'From the coiled tubes of the testis to the wall where sperm are made.', from: ['right_testis', 'left_testis'], handover: [0.012, 0.0066], levels, hero: 1, stops: [
+  { level: 'testis.block', at: [0, -345, 0], dir: [0.08, 0.18, 1], fov: 7.8e-4, title: 'Coiled tubes', caption: 'Hundreds of metres of fine tube lie folded under a tough coat. Between the tubes sit the cells that make testosterone.', labels: [{ text: 'Fibrous coat', at: [150, -40, 0], note: 'tunica albuginea' }, { text: 'Seminiferous tubule', at: [-30, -560, 0] }, { text: 'Hollow', at: [520, -610, -5] }, { text: 'Hormone cells', at: [380, -140, 0], note: 'Leydig cells' }] },
+  { level: 'testis.wall', em: 'tem', at: CU, dir: [0.1, 0.16, 1], fov: 7.1e-5, title: 'Where sperm are made', caption: 'Cells divide at the wall and move inwards as they ripen. From first division to finished sperm takes about 74 days.', labels: [{ text: 'Stem layer', at: [-93.5, -757.9, 0], note: 'spermatogonia' }, { text: 'Dividing cell', at: [-64.6, -736.1, 0], note: 'pairs its chromosomes' }, { text: 'Young sperm cell', at: [-68.5, -718.5, 0], note: 'round spermatid' }, { text: 'Nurse cell', at: [-117, -741.1, 0], note: 'Sertoli cell' }, { text: 'Wall', at: [-60, -766, 0], note: 'gently squeezes' }], range: 5 },
+] };
