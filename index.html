@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="preload" href="./assets/opening-Cx76qdCa.webp" as="image" type="image/webp" fetchpriority="high">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#161b1e">
+  <title>Living Human</title>
+  <link rel="icon" href="data:,">
+  <style>
+    html,body{margin:0;height:100%;background:#15171a;overflow:hidden}
+    #view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+    #opening{position:fixed;inset:0;z-index:50;overflow:hidden;background:#1e1e1e url("./assets/opening-Cx76qdCa.webp") center/100% 100% no-repeat;color:#e6eceb;font:500 16px "Segoe UI",sans-serif}
+    #opening-still{position:absolute;height:100%;width:auto;top:0;left:50%;transform:translateX(-50%)}
+    #opening div{position:absolute;top:clamp(12px,2vh,22px);left:clamp(12px,2vh,22px);width:min(246px,36vw);padding:15px 16px;background:#161b1e;border:1px solid #363e42;border-radius:9px}
+    #opening small{display:block;font-size:13px;color:#aeb9bd;margin-top:5px}
+    #opening progress{display:block;margin-top:14px;width:100%;height:3px;border:none;appearance:none;accent-color:#9ce0c7;background:#363e42}
+    #opening progress[hidden]{display:none}
+    #opening progress::-webkit-progress-bar{background:#363e42}
+    #opening progress::-webkit-progress-value{background:#9ce0c7}
+    @media(max-width:650px){#opening div{top:8px;left:8px;width:calc(50% - 8vh);min-width:115px;padding:9px;box-sizing:border-box;font-size:13px}#opening small{font-size:11px}}
+  </style>
+  <script type="module" crossorigin src="./assets/index-Bdqe6xIn.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/preload-helper-PPVm8Dsz.js">
+  <link rel="modulepreload" crossorigin href="./assets/opening-D8eUymk1.js">
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="./assets/anatomy/atlas.json.gz.bin?v=29f280fcbd04e3c1">
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="./assets/motion/rig.json.gz.bin?v=7145b64306ee67b3">
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="./assets/anatomy/facts.json.gz.bin?v=a3233fc466b2cdd5">
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="./assets/anatomy/centerlines.json.gz.bin?v=54f32f0c7c888abd">
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="./assets/skin/skin.json?v=ed9cc88282daa4e3">
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="./assets/skin/skin.bin.gz.bin?v=7f88bd9f179826e8">
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="./assets/skin/skin_bones.bin.gz.bin?v=9dd1977375ba64a3">
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="./assets/skin/skin0_a_s.webp?v=0fe396a7202ce4c3">
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="./assets/skin/skin0_b_s.webp?v=818597330b2347b0">
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="./assets/skin/skin1_a_s.webp?v=3bb158ad13280eef">
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="./assets/skin/skin1_b_s.webp?v=5dee5f0752dd80a2">
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="./assets/skin/micro_face_s.webp?v=be08b943d030aa38">
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="./assets/skin/micro_body_s.webp?v=9654caf8cfb32426">
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="./assets/skin/skin_grad.bin.gz.bin?v=9fd52cc9387a0b48">
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="./assets/skin/skin_attr.bin.gz.bin?v=312c15c80067142f">
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="./assets/skin/expr.bin.gz.bin?v=0568ae64aaff4ceb">
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="./assets/skin/hair.bin.gz.bin?v=6aa923e8a25d3e1d">
+</head>
+<body>
+  <canvas id="view" aria-label="Interactive anatomical model. Drag to orbit, shift-drag to pan, scroll to zoom."></canvas>
+  <div id="ui"></div>
+  <div id="opening" role="status" aria-live="polite">
+    <img id="opening-still" src="./assets/opening-Cx76qdCa.webp" alt="" fetchpriority="high" elementtiming="opening-still">
+    <div><strong>Preparing the body</strong><small>Loading the 3D view</small>
+      <progress value="0" max="6" aria-label="Preparing the body"></progress>
+    </div>
+  </div>
+</body>
+</html>

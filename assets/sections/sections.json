@@ -1,0 +1,1 @@
+{"axial": {"step": 0.002, "count": 861, "x": [-0.3584, 0.3584], "z": [-0.1792, 0.1792]}, "coronal": {"step": 0.0025, "count": 144, "first": -0.17875, "x": [-0.36, 0.36], "y": [0, 1.72]}, "sagittal": {"step": 0.0025, "count": 288, "first": -0.35875, "z": [-0.18, 0.18], "y": [0, 1.72]}, "credit": "Visible Human Project, U.S. National Library of Medicine"}
